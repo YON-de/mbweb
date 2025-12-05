@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MB Snack – Jajanan 5K setiap hari beda!</title>
+  <meta name="description" content="MB Snack: Jajanan 5K enak, murah, dan beda tiap hari! Pre-order mudah, menu harian, dan polling menu favorit." />
+  <meta name="theme-color" content="#ffd8e1" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <meta property="og:title" content="MB Snack – Jajanan 5K setiap hari beda!" />
+  <meta property="og:description" content="Jajan 5K enak, murah, dan beda tiap hari!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="./" />
+  <meta property="og:image" content="assets/img/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">
+      <img src="assets/img/logo.png" alt="MB Snack" />
+      <span>MB Snack</span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="preorder.html">Pre-Order</a>
+      <a href="poll.html">Polling</a>
+      <a href="admin.html">Update Menu</a>
+      <a href="feedback.html">Saran & FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Jajan 5K enak, murah, dan beda tiap hari!</h1>
+        <p>MB Snack – Jajanan 5K setiap hari beda!</p>
+        <a class="btn primary" href="preorder.html">Pre-Order Sekarang</a>
+      </div>
+      <div class="hero-bg" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="menu-today">
+      <div class="container">
+        <h2 style="font-family:Fredoka">Menu Hari Ini</h2>
+        <p class="muted">Pilih menu favoritmu. Stok terbatas!</p>
+        <div id="menu-list" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> MB Snack. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>

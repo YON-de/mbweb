@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pre-Order • MB Snack</title>
+  <meta name="description" content="Pre-order MB Snack: Jajanan 5K enak, murah, dan beda tiap hari!" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/preorder.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="MB Snack"><span>MB Snack</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a class="active" href="preorder.html">Pre-Order</a>
+    <a href="poll.html">Polling</a>
+    <a href="admin.html">Update Menu</a>
+    <a href="feedback.html">Saran & FAQ</a>
+  </nav>
+</header>
+<main class="section">
+  <div class="container">
+    <h1 class="center" style="font-family:Fredoka">Pre-Order</h1>
+    <p class="center muted">Isi data kamu lalu checkout via WhatsApp</p>
+
+    <form id="po-form" class="form" novalidate>
+      <div class="field">
+        <label for="name">Nama</label>
+        <input id="name" name="name" type="text" placeholder="Namamu" required />
+        <div class="error" data-err="name"></div>
+      </div>
+      <div class="field">
+        <label for="menu">Pilihan Makanan</label>
+        <select id="menu" name="menu" required>
+          <option value="">Pilih menu…</option>
+        </select>
+        <div class="error" data-err="menu"></div>
+      </div>
+      <div class="field">
+        <label for="phone">Nomor Telepon (WhatsApp)</label>
+        <input id="phone" name="phone" type="tel" placeholder="08xx-xxxx-xxxx" required />
+        <div class="error" data-err="phone"></div>
+      </div>
+      <div class="field">
+        <label for="origin">Asal (kelas/alamat)</label>
+        <input id="origin" name="origin" type="text" placeholder="Contoh: XI IPA 2 / Perumahan A" required />
+        <div class="error" data-err="origin"></div>
+      </div>
+      <div class="field">
+        <label for="serlok">Link Serlok</label>
+        <input id="serlok" name="serlok" type="url" placeholder="Tempel link serlok Google Maps" required />
+        <div class="error" data-err="serlok"></div>
+      </div>
+      <div class="field">
+        <button class="btn primary" type="submit">Buat Pesanan</button>
+      </div>
+    </form>
+
+    <div id="checkout" class="center hidden">
+      <p class="notice">Pesanan siap. Klik tombol di bawah untuk checkout via WhatsApp.</p>
+      <a id="wa-link" class="btn secondary" target="_blank" rel="noreferrer noopener">Checkout via WhatsApp</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> MB Snack</p>
+  </div>
+</footer>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>

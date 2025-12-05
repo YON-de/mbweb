@@ -1,0 +1,13 @@
+{
+  "name": "MB Snack – Jajanan 5K setiap hari beda!",
+  "short_name": "MB Snack",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffd8e1",
+  "theme_color": "#ffd8e1",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

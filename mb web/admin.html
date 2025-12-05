@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Update Menu (Admin) • MB Snack</title>
+  <meta name="robots" content="noindex" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/admin.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="MB Snack"><span>MB Snack</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="preorder.html">Pre-Order</a>
+    <a href="poll.html">Polling</a>
+    <a class="active" href="admin.html">Update Menu</a>
+    <a href="feedback.html">Saran & FAQ</a>
+  </nav>
+</header>
+<main class="section">
+  <div class="container">
+    <h1 style="font-family:Fredoka">Update Menu (Admin)</h1>
+
+    <div id="auth-screen" class="form">
+      <h2 style="font-family:Fredoka">Masuk Admin</h2>
+      <div class="field">
+        <label for="admin-pass">Kata Sandi Admin</label>
+        <input id="admin-pass" type="password" placeholder="Masukkan kata sandi" />
+        <div class="error" data-err="pass"></div>
+      </div>
+      <div class="field">
+        <button class="btn primary" id="login-btn">Masuk</button>
+      </div>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+      <div id="welcome" class="notice hidden text-center" style="font-size:1.1rem; margin-bottom:20px;"></div>
+      <div class="notice" id="daily-notice" style="display:none;">
+        <strong>Perhatian:</strong> Centang “Tampil Hari Ini” untuk menampilkan menu di Home. Uncheck untuk menyembunyikan.
+      </div>
+      <form id="admin-form" class="form" novalidate>
+      <div class="field">
+        <label for="img">Gambar Menu</label>
+        <input id="img" type="file" accept="image/*" />
+      </div>
+      <div class="field">
+        <label for="mname">Nama Makanan</label>
+        <input id="mname" type="text" required />
+        <div class="error" data-err="mname"></div>
+      </div>
+      <div class="field">
+        <label for="mdesc">Deskripsi</label>
+        <textarea id="mdesc" rows="3" placeholder="Deskripsi singkat"></textarea>
+      </div>
+      <div class="field">
+        <label for="mprice">Harga (angka)</label>
+        <input id="mprice" type="number" min="0" step="100" value="5000" required />
+        <div class="error" data-err="mprice"></div>
+      </div>
+      <div class="field">
+        <button class="btn primary" type="submit">Simpan Menu</button>
+      </div>
+    </form>
+
+      <h2 style="font-family:Fredoka">Menu Tambahan</h2>
+      <div id="admin-list" class="grid"></div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> MB Snack</p>
+  </div>
+</footer>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+</script>
+</body>
+</html>
